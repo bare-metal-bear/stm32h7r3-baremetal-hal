@@ -7,6 +7,7 @@
 
 #include "main.h"
 #include "systick.h"
+#include "pwr.h"
 
 /* Constants --------------------------------------------------------------- */
 
@@ -46,5 +47,6 @@ static void app_main(void)
 static void system_init(void)
 {
     systick_init(HSI_CLOCK);
+    pwr_init();
 }
 /* ------------------------------------------------------------------------- */

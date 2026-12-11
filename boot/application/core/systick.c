@@ -23,7 +23,7 @@ void systick_init(uint32_t clk_freq)
 {
     systick_config_t systick_config = {
         .clk_freq = clk_freq,
-        .clk_src = SYSTICK_CLK_SRC_CPU,
+        .clk_src = SYSTICK_CLK_SRC_CPU
     };
 
     hal_systick_stop_it();
