@@ -10,6 +10,7 @@
 #include "pwr.h"
 #include "flash.h"
 #include "rcc.h"
+#include "gpio.h"
 
 /* Constants --------------------------------------------------------------- */
 
@@ -53,5 +54,6 @@ static void system_init(void)
     flash_init();
     rcc_init();
     systick_init(RCC_SYS_CLK_HZ);
+    gpio_init();
 }
 /* ------------------------------------------------------------------------- */

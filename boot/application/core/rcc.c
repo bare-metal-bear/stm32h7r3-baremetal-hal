@@ -43,7 +43,7 @@ void rcc_init(void)
         .apb5_div = RCC_APB5_DIV2,                  /* 300 MHz / 2 = 150 MHz */
 
         .sys_clk_src = RCC_SYS_CLK_SRC_PLL1P,
-        .xspi1_clk_src = RCC_XSPI1_CLK_SRC_PLL2T,
+        .xspi1_clk_src = RCC_XSPI1_CLK_SRC_PLL2T
     };
 
     if (hal_rcc_init(&rcc_config) != HAL_OK) {
