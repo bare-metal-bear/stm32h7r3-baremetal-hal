@@ -9,10 +9,11 @@
 #include "systick.h"
 #include "pwr.h"
 #include "flash.h"
+#include "rcc.h"
 
 /* Constants --------------------------------------------------------------- */
 
-#define HSI_CLOCK   (64000000UL)
+#define HSI_CLK_HZ  (64000000UL)
 
 /* Function prototypes ----------------------------------------------------- */
 
@@ -47,8 +48,10 @@ static void app_main(void)
 
 static void system_init(void)
 {
-    systick_init(HSI_CLOCK);
+    systick_init(HSI_CLK_HZ);
     pwr_init();
     flash_init();
+    rcc_init();
+    systick_init(RCC_SYS_CLK_HZ);
 }
 /* ------------------------------------------------------------------------- */
