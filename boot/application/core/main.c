@@ -8,6 +8,7 @@
 #include "main.h"
 #include "systick.h"
 #include "pwr.h"
+#include "flash.h"
 
 /* Constants --------------------------------------------------------------- */
 
@@ -48,5 +49,6 @@ static void system_init(void)
 {
     systick_init(HSI_CLOCK);
     pwr_init();
+    flash_init();
 }
 /* ------------------------------------------------------------------------- */
