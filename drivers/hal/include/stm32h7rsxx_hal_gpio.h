@@ -144,11 +144,11 @@ void hal_gpio_set(gpio_handle_t * handle);
 
 void hal_gpio_reset(gpio_handle_t * handle);
 
-void hal_gpio_write_pin(gpio_handle_t * handle, uint32_t state);
+void hal_gpio_write(gpio_handle_t * handle, uint32_t state);
 
-uint32_t hal_gpio_read_pin(gpio_handle_t * handle);
+uint32_t hal_gpio_read(gpio_handle_t * handle);
 
-void hal_gpio_toggle_pin(gpio_handle_t * handle);
+void hal_gpio_toggle(gpio_handle_t * handle);
 
 /* ------------------------------------------------------------------------- */
 

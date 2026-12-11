@@ -144,7 +144,7 @@ void hal_gpio_reset(gpio_handle_t * handle)
  *     handle - указатель на структуру обработчика вывода GPIO
  *     state - состояние вывода GPIO, одно из GPIO_RESET/GPIO_SET
  */
-void hal_gpio_write_pin(gpio_handle_t * handle, uint32_t state)
+void hal_gpio_write(gpio_handle_t * handle, uint32_t state)
 {
     if (state == GPIO_SET) {
         hal_gpio_set(handle);
@@ -161,7 +161,7 @@ void hal_gpio_write_pin(gpio_handle_t * handle, uint32_t state)
  *
  * Возвращает: состояние вывода GPIO, одно из GPIO_RESET/GPIO_SET
  */
-uint32_t hal_gpio_read_pin(gpio_handle_t * handle)
+uint32_t hal_gpio_read(gpio_handle_t * handle)
 {
     /* Проверка входных параметров */
     assert(handle != NULL);
@@ -191,9 +191,9 @@ uint32_t hal_gpio_read_pin(gpio_handle_t * handle)
  *
  * Параметры: handle - указатель на структуру обработчика вывода GPIO
  */
-void hal_gpio_toggle_pin(gpio_handle_t * handle)
+void hal_gpio_toggle(gpio_handle_t * handle)
 {
-    if (hal_gpio_read_pin(handle) == GPIO_RESET) {
+    if (hal_gpio_read(handle) == GPIO_RESET) {
         hal_gpio_set(handle);
     } else {
         hal_gpio_reset(handle);
