@@ -121,7 +121,7 @@ hal_status_t hal_rcc_init(const rcc_config_t * config)
     }
 
     /* Настройка источника тактирования, значения делителей PLL DIVM1..3 */
-    RCC->PLLCKSELR = config->pll_clk_src |
+    RCC->PLLCKSELR = config->pll_clk_src                        |
                      HAL_RCC_PLLCKSELR_DIVM1(config->pll_divm1) |
                      HAL_RCC_PLLCKSELR_DIVM2(config->pll_divm2) |
                      HAL_RCC_PLLCKSELR_DIVM2(config->pll_divm3);

@@ -11,6 +11,8 @@
 #include "flash.h"
 #include "rcc.h"
 #include "gpio.h"
+#include "xspim.h"
+#include "xspi.h"
 
 /* Constants --------------------------------------------------------------- */
 
@@ -55,5 +57,7 @@ static void system_init(void)
     rcc_init();
     systick_init(RCC_SYS_CLK_HZ);
     gpio_init();
+    xspim_init();
+    xspi_init();
 }
 /* ------------------------------------------------------------------------- */
