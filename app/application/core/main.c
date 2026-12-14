@@ -10,10 +10,6 @@
 #include "FreeRTOS.h"
 #include "task.h"
 
-/* Constants --------------------------------------------------------------- */
-
-#define SYSTEM_CLOCK    (600000000UL)
-
 /* Function prototypes ----------------------------------------------------- */
 
 static void system_init(void);
@@ -63,6 +59,6 @@ static void app_main(void * argv)
 
 static void system_init(void)
 {
-    systick_init(SYSTEM_CLOCK);
+    __enable_irq();
 }
 /* ------------------------------------------------------------------------- */

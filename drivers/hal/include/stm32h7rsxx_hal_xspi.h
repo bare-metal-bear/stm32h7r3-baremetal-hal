@@ -225,9 +225,9 @@ typedef struct {
 
 hal_status_t hal_xspi_init(xspi_handle_t * handle, const xspi_config_t * config);
 
-hal_status_t hal_xspi_execute_command(xspi_handle_t * handle, const xspi_command_t * command, uint32_t timeout);
+hal_status_t hal_xspi_execute_command(xspi_handle_t * handle, const xspi_command_t * command, uint32_t timeout_ms);
 
-hal_status_t hal_xspi_setup_memory_mapped_mode(xspi_handle_t * handle, const xspi_command_t * command, uint32_t timeout);
+hal_status_t hal_xspi_setup_memory_mapped_mode(xspi_handle_t * handle, const xspi_command_t * command, uint32_t timeout_ms);
 
 /* ------------------------------------------------------------------------- */
 

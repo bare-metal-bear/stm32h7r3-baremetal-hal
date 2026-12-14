@@ -87,11 +87,11 @@ hal_status_t hal_xspi_init(xspi_handle_t * handle, const xspi_config_t * config)
  * Параметры:
  *     handle - указатель на структуру обработчика XSPI
  *     command - указатель на структуру параметров команды XSPI
- *     timeout - таймаут ожидания, мc
+ *     timeout_ms - таймаут ожидания, мc
  *
  * Возвращает: статус выполнения операции
  */
-hal_status_t hal_xspi_execute_command(xspi_handle_t * handle, const xspi_command_t * command, uint32_t timeout)
+hal_status_t hal_xspi_execute_command(xspi_handle_t * handle, const xspi_command_t * command, uint32_t timeout_ms)
 {
     uint32_t tick_start;
     uint32_t tick_current;
@@ -128,7 +128,7 @@ hal_status_t hal_xspi_execute_command(xspi_handle_t * handle, const xspi_command
     tick_start = hal_systick_get_ticks();
     while ((instance->SR & XSPI_SR_BUSY_Msk) != 0U) {
         tick_current = hal_systick_get_ticks();
-        if ((tick_current - tick_start) >= timeout) {
+        if ((tick_current - tick_start) >= timeout_ms) {
             return HAL_BUSY;
         }
     }
@@ -181,7 +181,7 @@ hal_status_t hal_xspi_execute_command(xspi_handle_t * handle, const xspi_command
             tick_start = hal_systick_get_ticks();
             while ((instance->SR & XSPI_SR_FTF_Msk) == 0U) {
                 tick_current = hal_systick_get_ticks();
-                if ((tick_current - tick_start) >= timeout) {
+                if ((tick_current - tick_start) >= timeout_ms) {
                     return HAL_TIMEOUT;
                 }
             }
@@ -198,7 +198,7 @@ hal_status_t hal_xspi_execute_command(xspi_handle_t * handle, const xspi_command
         tick_start = hal_systick_get_ticks();
         while ((instance->SR & XSPI_SR_TCF_Msk) == 0U) {
             tick_current = hal_systick_get_ticks();
-            if ((tick_current - tick_start) >= timeout) {
+            if ((tick_current - tick_start) >= timeout_ms) {
                 return HAL_TIMEOUT;
             }
         }
@@ -215,7 +215,7 @@ hal_status_t hal_xspi_execute_command(xspi_handle_t * handle, const xspi_command
             tick_start = hal_systick_get_ticks();
             while ((instance->SR & (XSPI_SR_FTF_Msk | XSPI_SR_TCF_Msk)) == 0U) {
                 tick_current = hal_systick_get_ticks();
-                if ((tick_current - tick_start) >= timeout) {
+                if ((tick_current - tick_start) >= timeout_ms) {
                     return HAL_TIMEOUT;
                 }
             }
@@ -232,7 +232,7 @@ hal_status_t hal_xspi_execute_command(xspi_handle_t * handle, const xspi_command
         tick_start = hal_systick_get_ticks();
         while ((instance->SR & XSPI_SR_TCF_Msk) == 0U) {
             tick_current = hal_systick_get_ticks();
-            if ((tick_current - tick_start) >= timeout) {
+            if ((tick_current - tick_start) >= timeout_ms) {
                 return HAL_TIMEOUT;
             }
         }
@@ -251,11 +251,11 @@ hal_status_t hal_xspi_execute_command(xspi_handle_t * handle, const xspi_command
  * Параметры:
  *     handle - указатель на структуру обработчика XSPI
  *     command - указатель на структуру параметров команды XSPI
- *     timeout - таймаут ожидания, мc
+ *     timeout_ms - таймаут ожидания, мc
  *
  * Возвращает: статус выполнения операции
  */
-hal_status_t hal_xspi_setup_memory_mapped_mode(xspi_handle_t * handle, const xspi_command_t * command, uint32_t timeout)
+hal_status_t hal_xspi_setup_memory_mapped_mode(xspi_handle_t * handle, const xspi_command_t * command, uint32_t timeout_ms)
 {
     uint32_t tick_start;
     uint32_t tick_current;
@@ -283,7 +283,7 @@ hal_status_t hal_xspi_setup_memory_mapped_mode(xspi_handle_t * handle, const xsp
     tick_start = hal_systick_get_ticks();
     while ((instance->SR & XSPI_SR_BUSY_Msk) != 0U) {
         tick_current = hal_systick_get_ticks();
-        if ((tick_current - tick_start) >= timeout) {
+        if ((tick_current - tick_start) >= timeout_ms) {
             return HAL_BUSY;
         }
     }
@@ -322,7 +322,7 @@ hal_status_t hal_xspi_setup_memory_mapped_mode(xspi_handle_t * handle, const xsp
     tick_start = hal_systick_get_ticks();
     while ((instance->SR & XSPI_SR_BUSY_Msk) != 0U) {
         tick_current = hal_systick_get_ticks();
-        if ((tick_current - tick_start) >= timeout) {
+        if ((tick_current - tick_start) >= timeout_ms) {
             return HAL_BUSY;
         }
     }

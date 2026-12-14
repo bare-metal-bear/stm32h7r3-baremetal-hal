@@ -14,7 +14,7 @@
 void xspim_init(void)
 {
     xspim_config_t xspim_config = {
-        .mux_en = XSPIM_MUX_DISABLE,
+        .mux_en = XSPIM_MUX_DISABLE
     };
 
     HAL_XSPIM_CLK_ENABLE();

@@ -25,7 +25,7 @@ void xspi_init(void)
         .memory_type = XSPI_MEMORY_TYPE_MACRONIX,
         .memory_size = XSPI_MEMORY_SIZE_8MB,
         .cs_high_time = 1U,
-        .fifo_threshold = 4U,
+        .fifo_threshold = 4U
     };
 
     HAL_XSPI1_CLK_ENABLE();
