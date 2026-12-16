@@ -67,22 +67,22 @@ extern "C" {
 /* Constants --------------------------------------------------------------- */
 
 /* Номер вывода GPIO */
-#define GPIO_PIN0               (0x00000000UL)
-#define GPIO_PIN1               (0x00000001UL)
-#define GPIO_PIN2               (0x00000002UL)
-#define GPIO_PIN3               (0x00000003UL)
-#define GPIO_PIN4               (0x00000004UL)
-#define GPIO_PIN5               (0x00000005UL)
-#define GPIO_PIN6               (0x00000006UL)
-#define GPIO_PIN7               (0x00000007UL)
-#define GPIO_PIN8               (0x00000008UL)
-#define GPIO_PIN9               (0x00000009UL)
-#define GPIO_PIN10              (0x0000000AUL)
-#define GPIO_PIN11              (0x0000000BUL)
-#define GPIO_PIN12              (0x0000000CUL)
-#define GPIO_PIN13              (0x0000000DUL)
-#define GPIO_PIN14              (0x0000000EUL)
-#define GPIO_PIN15              (0x0000000FUL)
+#define GPIO_PIN_0              (0x00000000UL)
+#define GPIO_PIN_1              (0x00000001UL)
+#define GPIO_PIN_2              (0x00000002UL)
+#define GPIO_PIN_3              (0x00000003UL)
+#define GPIO_PIN_4              (0x00000004UL)
+#define GPIO_PIN_5              (0x00000005UL)
+#define GPIO_PIN_6              (0x00000006UL)
+#define GPIO_PIN_7              (0x00000007UL)
+#define GPIO_PIN_8              (0x00000008UL)
+#define GPIO_PIN_9              (0x00000009UL)
+#define GPIO_PIN_10             (0x0000000AUL)
+#define GPIO_PIN_11             (0x0000000BUL)
+#define GPIO_PIN_12             (0x0000000CUL)
+#define GPIO_PIN_13             (0x0000000DUL)
+#define GPIO_PIN_14             (0x0000000EUL)
+#define GPIO_PIN_15             (0x0000000FUL)
 
 /* Состояние вывода GPIO */
 #define GPIO_RESET              (0x00000000UL)
@@ -105,7 +105,7 @@ extern "C" {
 #define GPIO_OSPEED_VERY_HIGH   (0x00000003UL)
 
 /* Тип подтяжки вывода GPIO */
-#define GPIO_PUPD_NO            (0x00000000UL)
+#define GPIO_PUPD_NO_PULL       (0x00000000UL)
 #define GPIO_PUPD_PULL_UP       (0x00000001UL)
 #define GPIO_PUPD_PULL_DOWN     (0x00000002UL)
 
@@ -117,13 +117,13 @@ typedef GPIO_TypeDef gpio_t;
 
 /* Конфигурационная структура вывода GPIO  */
 typedef struct {
-    uint32_t mode;          /* Режим работы, одно из GPIO_MODE* */
+    uint32_t mode;          /* Режим работы */
 
-    uint32_t otype;         /* Тип вывода, одно из GPIO_OTYPE* */
+    uint32_t otype;         /* Тип вывода */
 
-    uint32_t ospeed;        /* Скорость переключения, одно из GPIO_OSPEED* */
+    uint32_t ospeed;        /* Скорость переключения */
 
-    uint32_t pupd;          /* Тип подтяжки, одно из GPIO_PUPD* */
+    uint32_t pupd;          /* Тип подтяжки */
 
     uint32_t af;            /* Номер альтернативной функции, диапазон значений: 0-15 */
 } gpio_config_t;
@@ -133,7 +133,7 @@ typedef struct {
 typedef struct {
     gpio_t * instance;      /* Указатель на структуру GPIO */
 
-    uint32_t pin;           /* Номер вывода GPIO, одно из GPIO_PIN* */
+    uint32_t pin;           /* Номер вывода GPIO */
 } gpio_handle_t;
 
 /* Function prototypes ----------------------------------------------------- */

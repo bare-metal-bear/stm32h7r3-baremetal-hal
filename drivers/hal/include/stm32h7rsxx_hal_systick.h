@@ -17,7 +17,7 @@ extern "C" {
 /* Constants --------------------------------------------------------------- */
 
 /* Источник тактирования SysTick */
-#define SYSTICK_CLK_SRC_CPU_DIV8    (0x00000000UL)
+#define SYSTICK_CLK_SRC_CPU_DIV_8   (0x00000000UL)
 #define SYSTICK_CLK_SRC_CPU         (0x00000004UL)
 
 /* Types ------------------------------------------------------------------- */
@@ -28,9 +28,9 @@ typedef SysTick_Type systick_t;
 
 /* Конфигурационная структура SysTick */
 typedef struct {
-    uint32_t clk_freq;      /* Частота тактирования, Гц */
+    uint32_t clk_freq_hz;   /* Частота тактирования, Гц */
 
-    uint32_t clk_src;       /* Источник тактирования, одно из SYSTICK_CLK_SRC* */
+    uint32_t clk_src;       /* Источник тактирования */
 } systick_config_t;
 
 /* Function prototypes ----------------------------------------------------- */

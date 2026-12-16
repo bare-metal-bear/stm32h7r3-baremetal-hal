@@ -31,9 +31,9 @@ hal_status_t hal_xspim_init(const xspim_config_t * config)
     }
 
     /* Настройка параметров XSPIM */
-    XSPIM->CR = config->mux_en             |
+    XSPIM->CR = config->mux_state          |
                 config->mode               |
-                config->override_ncs_en    |
+                config->override_ncs_state |
                 config->override_ncs_xspi1 |
                 config->override_ncs_xspi2 |
                 HAL_XSPIM_CR_REQ2ACK_TIME(config->req2ack_time);

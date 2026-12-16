@@ -16,7 +16,7 @@ extern "C" {
 
 /* Function prototypes ----------------------------------------------------- */
 
-void systick_init(uint32_t clk_freq);
+void systick_init(uint32_t clk_freq_hz);
 
 /* ------------------------------------------------------------------------- */
 

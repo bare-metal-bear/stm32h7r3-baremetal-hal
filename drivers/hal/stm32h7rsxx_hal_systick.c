@@ -10,7 +10,7 @@
 /* Constants --------------------------------------------------------------- */
 
 /* Частота прерываний SysTick */
-#define SYSTICK_TICK_FREQUENCY_HZ   (1000U)
+#define SYSTICK_TICK_FREQ_HZ        (1000U)
 
 /* Максимальное значение перезагрузки счетчика SysTick */
 #define SYSTICK_MAX_LOAD_VALUE      (0xFFFFFFUL)
@@ -38,13 +38,13 @@ hal_status_t hal_systick_init(const systick_config_t * config)
         return HAL_ERROR;
     }
 
-    assert(config->clk_freq >= SYSTICK_TICK_FREQUENCY_HZ);
-    if (config->clk_freq < SYSTICK_TICK_FREQUENCY_HZ) {
+    assert(config->clk_freq_hz >= SYSTICK_TICK_FREQ_HZ);
+    if (config->clk_freq_hz < SYSTICK_TICK_FREQ_HZ) {
         return HAL_ERROR;
     }
 
     /* Вычисление и проверка значения перезагрузки счетчика SysTick */
-    uint32_t load_value = (config->clk_freq / SYSTICK_TICK_FREQUENCY_HZ) - 1U;
+    uint32_t load_value = (config->clk_freq_hz / SYSTICK_TICK_FREQ_HZ) - 1U;
     assert(load_value <= SYSTICK_MAX_LOAD_VALUE);
     if (load_value > SYSTICK_MAX_LOAD_VALUE) {
         return HAL_ERROR;

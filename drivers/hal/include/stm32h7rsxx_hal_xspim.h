@@ -51,15 +51,15 @@ typedef XSPIM_TypeDef xspim_t;
 
 /* Конфигурационная структура XSPIM */
 typedef struct {
-    uint32_t mux_en;                /* Состояние режима мультиплексирования, одно из XSPIM_MUX* */
+    uint32_t mux_state;             /* Состояние режима мультиплексирования */
 
-    uint32_t mode;                  /* Режим мультиплексирования, одно из XSPIM_MODE* */
+    uint32_t mode;                  /* Режим мультиплексирования */
 
-    uint32_t override_ncs_en;       /* Состояние переопределение NCS, одно из XSPIM_OVR_NCS* */
+    uint32_t override_ncs_state;    /* Состояние переопределение NCS */
 
-    uint32_t override_ncs_xspi1;    /* Переопределение NCS для XSPI1, одно из XSPIM_OVR_NCSx_XSPI1 */
+    uint32_t override_ncs_xspi1;    /* Переопределение NCS для XSPI1 */
 
-    uint32_t override_ncs_xspi2;    /* Переопределение NCS для XSPI2, одно из XSPIM_OVR_NCSx_XSPI2 */
+    uint32_t override_ncs_xspi2;    /* Переопределение NCS для XSPI2 */
 
     uint32_t req2ack_time;          /* Время между транзакциями в режиме мультиплексирования */
 } xspim_config_t;

@@ -31,8 +31,8 @@ hal_status_t hal_gpio_init(gpio_handle_t * handle, const gpio_config_t * config)
         return HAL_ERROR;
     }
 
-    assert(handle->pin <= GPIO_PIN15);
-    if (handle->pin > GPIO_PIN15) {
+    assert(handle->pin <= GPIO_PIN_15);
+    if (handle->pin > GPIO_PIN_15) {
         return HAL_ERROR;
     }
 
@@ -65,7 +65,7 @@ hal_status_t hal_gpio_init(gpio_handle_t * handle, const gpio_config_t * config)
     instance->PUPDR = (instance->PUPDR & ~(0x3U << (pin * 2U))) | (config->pupd << (pin * 2U));
 
     /* Настройка номера альтернативной функции вывода */
-    if (pin < GPIO_PIN8) {
+    if (pin < GPIO_PIN_8) {
         instance->AFR[0] = (instance->AFR[0] & ~(0xFU << (pin * 4U))) | (config->af << (pin * 4U));
     } else {
         instance->AFR[1] = (instance->AFR[1] & ~(0xFU << ((pin - 8U) * 4U))) | (config->af << ((pin - 8U) * 4U));
@@ -93,16 +93,19 @@ void hal_gpio_set(gpio_handle_t * handle)
         return;
     }
 
-    assert(handle->pin <= GPIO_PIN15);
-    if (handle->pin > GPIO_PIN15) {
+    assert(handle->pin <= GPIO_PIN_15);
+    if (handle->pin > GPIO_PIN_15) {
         return;
     }
 
     /* Получение указателя на структуру GPIO */
     gpio_t * const instance = handle->instance;
 
+    /* Получение номера вывода */
+    const uint32_t pin = handle->pin;
+
     /* Установка состояния SET вывода GPIO */
-    instance->BSRR = (0x1U << handle->pin);
+    instance->BSRR = (0x1UL << pin);
 }
 /* ------------------------------------------------------------------------- */
 
@@ -124,16 +127,19 @@ void hal_gpio_reset(gpio_handle_t * handle)
         return;
     }
 
-    assert(handle->pin <= GPIO_PIN15);
-    if (handle->pin > GPIO_PIN15) {
+    assert(handle->pin <= GPIO_PIN_15);
+    if (handle->pin > GPIO_PIN_15) {
         return;
     }
 
     /* Получение указателя на структуру GPIO */
     gpio_t * const instance = handle->instance;
 
+    /* Получение номера вывода */
+    const uint32_t pin = handle->pin;
+
     /* Установка состояния RESET вывода GPIO */
-    instance->BSRR = ((0x1U << handle->pin) <<  16U);
+    instance->BSRR = (0x10000UL << pin);
 }
 /* ------------------------------------------------------------------------- */
 
@@ -174,15 +180,18 @@ uint32_t hal_gpio_read(gpio_handle_t * handle)
         return GPIO_RESET;
     }
 
-    assert(handle->pin <= GPIO_PIN15);
-    if (handle->pin > GPIO_PIN15) {
+    assert(handle->pin <= GPIO_PIN_15);
+    if (handle->pin > GPIO_PIN_15) {
         return GPIO_RESET;
     }
 
     /* Получение указателя на структуру GPIO */
     gpio_t * const instance = handle->instance;
 
-    return (instance->IDR & (0x1U << handle->pin)) ? GPIO_SET : GPIO_RESET;
+    /* Получение номера вывода */
+    const uint32_t pin = handle->pin;
+
+    return (instance->IDR & (0x1UL << pin)) ? GPIO_SET : GPIO_RESET;
 }
 /* ------------------------------------------------------------------------- */
 

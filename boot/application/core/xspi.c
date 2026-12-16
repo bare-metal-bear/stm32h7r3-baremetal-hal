@@ -20,7 +20,7 @@ xspi_handle_t xspi1 = {
 void xspi_init(void)
 {
     xspi_config_t xspi_config = {
-        .mode = XSPI_MODE0,
+        .mode = XSPI_MODE_0,
         .prescaler = 2U,
         .memory_type = XSPI_MEMORY_TYPE_MACRONIX,
         .memory_size = XSPI_MEMORY_SIZE_8MB,

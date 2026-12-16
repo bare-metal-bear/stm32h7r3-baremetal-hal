@@ -61,7 +61,7 @@ hal_status_t hal_pwr_init(const pwr_config_t * config)
     }
 
     /* Настройка состояния XSPIM1 */
-    PWR->CSR2 = config->xspim1_en;
+    PWR->CSR2 = config->xspim1_state;
 
     return HAL_OK;
 }

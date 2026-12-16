@@ -40,11 +40,11 @@ typedef PWR_TypeDef pwr_t;
 
 /* Конфигурационная структура PWR */
 typedef struct {
-    uint32_t supply;        /* Конфигурация источника питания, одно из PWR_SUPPLY* */
+    uint32_t supply;        /* Конфигурация источника питания */
 
-    uint32_t vos;           /* Уровень масштабирования напряжения, одно из PWR_VOS* */
+    uint32_t vos;           /* Уровень масштабирования напряжения */
 
-    uint32_t xspim1_en;     /* Состояние XSPIM1, одно из PWR_XSPIM1* */
+    uint32_t xspim1_state;  /* Состояние XSPIM1 */
 } pwr_config_t;
 
 /* Function prototypes ----------------------------------------------------- */

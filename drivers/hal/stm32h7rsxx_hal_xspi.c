@@ -142,21 +142,21 @@ hal_status_t hal_xspi_execute_command(xspi_handle_t * handle, const xspi_command
     }
 
     /* Настройка количества фиктивных циклов */
-    instance->TCR = command->dummy_cycles | command->dhqc_en;
+    instance->TCR = command->dummy_cycles | command->dhqc_state;
 
     /* Настройка регистра команд/конфигурации (CCR) */
-    instance->CCR = command->instr_mode      |
-                    command->instr_size      |
-                    command->instr_dtr_en    |
-                    command->addr_mode       |
-                    command->addr_size       |
-                    command->addr_dtr_en     |
-                    command->alt_byte_mode   |
-                    command->alt_byte_size   |
-                    command->alt_byte_dtr_en |
-                    command->data_mode       |
-                    command->data_dtr_en     |
-                    command->dqs_en;
+    instance->CCR = command->instr_mode         |
+                    command->instr_size         |
+                    command->instr_dtr_state    |
+                    command->addr_mode          |
+                    command->addr_size          |
+                    command->addr_dtr_state     |
+                    command->alt_byte_mode      |
+                    command->alt_byte_size      |
+                    command->alt_byte_dtr_state |
+                    command->data_mode          |
+                    command->data_dtr_state     |
+                    command->dqs_state;
 
     /* Запись инструкции (если требуется) */
     if (command->instr_mode != XSPI_INSTR_MODE_NONE) {
@@ -292,21 +292,21 @@ hal_status_t hal_xspi_setup_memory_mapped_mode(xspi_handle_t * handle, const xsp
     instance->CR &= ~XSPI_CR_FMODE_Msk;
 
     /* Настройка количества фиктивных циклов */
-    instance->TCR = command->dummy_cycles | command->dhqc_en;
+    instance->TCR = command->dummy_cycles | command->dhqc_state;
 
     /* Настройка регистра команд/конфигурации (CCR) */
-    instance->CCR = command->instr_mode      |
-                    command->instr_size      |
-                    command->instr_dtr_en    |
-                    command->addr_mode       |
-                    command->addr_size       |
-                    command->addr_dtr_en     |
-                    command->alt_byte_mode   |
-                    command->alt_byte_size   |
-                    command->alt_byte_dtr_en |
-                    command->data_mode       |
-                    command->data_dtr_en     |
-                    command->dqs_en;
+    instance->CCR = command->instr_mode         |
+                    command->instr_size         |
+                    command->instr_dtr_state    |
+                    command->addr_mode          |
+                    command->addr_size          |
+                    command->addr_dtr_state     |
+                    command->alt_byte_mode      |
+                    command->alt_byte_size      |
+                    command->alt_byte_dtr_state |
+                    command->data_mode          |
+                    command->data_dtr_state     |
+                    command->dqs_state;
 
     /* Запись инструкции (если требуется) */
     if (command->instr_mode != XSPI_INSTR_MODE_NONE) {

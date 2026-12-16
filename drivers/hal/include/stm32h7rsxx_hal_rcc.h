@@ -75,54 +75,54 @@ extern "C" {
 #define RCC_PLL3_RGE_8_16MHZ        (0x06000000UL)
 
 /* Значение делителя CPU */
-#define RCC_CPU_DIV1                (0x00000000UL)
-#define RCC_CPU_DIV2                (0x00000008UL)
-#define RCC_CPU_DIV4                (0x00000009UL)
-#define RCC_CPU_DIV8                (0x0000000AUL)
-#define RCC_CPU_DIV16               (0x0000000BUL)
-#define RCC_CPU_DIV64               (0x0000000CUL)
-#define RCC_CPU_DIV128              (0x0000000DUL)
-#define RCC_CPU_DIV256              (0x0000000EUL)
-#define RCC_CPU_DIV512              (0x0000000FUL)
+#define RCC_CPU_DIV_1               (0x00000000UL)
+#define RCC_CPU_DIV_2               (0x00000008UL)
+#define RCC_CPU_DIV_4               (0x00000009UL)
+#define RCC_CPU_DIV_8               (0x0000000AUL)
+#define RCC_CPU_DIV_16              (0x0000000BUL)
+#define RCC_CPU_DIV_64              (0x0000000CUL)
+#define RCC_CPU_DIV_128             (0x0000000DUL)
+#define RCC_CPU_DIV_256             (0x0000000EUL)
+#define RCC_CPU_DIV_512             (0x0000000FUL)
 
 /* Значение делителя AHB */
-#define RCC_AHB_DIV1                (0x00000000UL)
-#define RCC_AHB_DIV2                (0x00000008UL)
-#define RCC_AHB_DIV4                (0x00000009UL)
-#define RCC_AHB_DIV8                (0x0000000AUL)
-#define RCC_AHB_DIV16               (0x0000000BUL)
-#define RCC_AHB_DIV64               (0x0000000CUL)
-#define RCC_AHB_DIV128              (0x0000000DUL)
-#define RCC_AHB_DIV256              (0x0000000EUL)
-#define RCC_AHB_DIV512              (0x0000000FUL)
+#define RCC_AHB_DIV_1               (0x00000000UL)
+#define RCC_AHB_DIV_2               (0x00000008UL)
+#define RCC_AHB_DIV_4               (0x00000009UL)
+#define RCC_AHB_DIV_8               (0x0000000AUL)
+#define RCC_AHB_DIV_16              (0x0000000BUL)
+#define RCC_AHB_DIV_64              (0x0000000CUL)
+#define RCC_AHB_DIV_128             (0x0000000DUL)
+#define RCC_AHB_DIV_256             (0x0000000EUL)
+#define RCC_AHB_DIV_512             (0x0000000FUL)
 
 /* Значение делителя APB1 */
-#define RCC_APB1_DIV1               (0x00000000UL)
-#define RCC_APB1_DIV2               (0x00000004UL)
-#define RCC_APB1_DIV4               (0x00000005UL)
-#define RCC_APB1_DIV8               (0x00000006UL)
-#define RCC_APB1_DIV16              (0x00000007UL)
+#define RCC_APB1_DIV_1              (0x00000000UL)
+#define RCC_APB1_DIV_2              (0x00000004UL)
+#define RCC_APB1_DIV_4              (0x00000005UL)
+#define RCC_APB1_DIV_8              (0x00000006UL)
+#define RCC_APB1_DIV_16             (0x00000007UL)
 
 /* Значение делителя APB2 */
-#define RCC_APB2_DIV1               (0x00000000UL)
-#define RCC_APB2_DIV2               (0x00000040UL)
-#define RCC_APB2_DIV4               (0x00000050UL)
-#define RCC_APB2_DIV8               (0x00000060UL)
-#define RCC_APB2_DIV16              (0x00000070UL)
+#define RCC_APB2_DIV_1              (0x00000000UL)
+#define RCC_APB2_DIV_2              (0x00000040UL)
+#define RCC_APB2_DIV_4              (0x00000050UL)
+#define RCC_APB2_DIV_8              (0x00000060UL)
+#define RCC_APB2_DIV_16             (0x00000070UL)
 
 /* Значение делителя APB4 */
-#define RCC_APB4_DIV1               (0x00000000UL)
-#define RCC_APB4_DIV2               (0x00000400UL)
-#define RCC_APB4_DIV4               (0x00000500UL)
-#define RCC_APB4_DIV8               (0x00000600UL)
-#define RCC_APB4_DIV16              (0x00000700UL)
+#define RCC_APB4_DIV_1              (0x00000000UL)
+#define RCC_APB4_DIV_2              (0x00000400UL)
+#define RCC_APB4_DIV_4              (0x00000500UL)
+#define RCC_APB4_DIV_8              (0x00000600UL)
+#define RCC_APB4_DIV_16             (0x00000700UL)
 
 /* Значение делителя APB5 */
-#define RCC_APB5_DIV1               (0x00000000UL)
-#define RCC_APB5_DIV2               (0x00004000UL)
-#define RCC_APB5_DIV4               (0x00005000UL)
-#define RCC_APB5_DIV8               (0x00006000UL)
-#define RCC_APB5_DIV16              (0x00007000UL)
+#define RCC_APB5_DIV_1              (0x00000000UL)
+#define RCC_APB5_DIV_2              (0x00004000UL)
+#define RCC_APB5_DIV_4              (0x00005000UL)
+#define RCC_APB5_DIV_8              (0x00006000UL)
+#define RCC_APB5_DIV_16             (0x00007000UL)
 
 /* Системный источник тактирования */
 #define RCC_SYS_CLK_SRC_HSI         (0x00000000UL)
@@ -143,11 +143,11 @@ typedef RCC_TypeDef rcc_t;
 
 /* Конфигурационная структура PLL */
 typedef struct {
-    uint32_t en;        /* Состояние, одно из RCC_PLLx*, где x = 1..3 */
+    uint32_t state;     /* Состояние */
 
-    uint32_t vco;       /* Диапазон VCO (генератора, управляемого напряжением), одно из RCC_PLLx_VCO*, где x = 1..3 */
+    uint32_t vco;       /* Диапазон VCO (генератора, управляемого напряжением) */
 
-    uint32_t rge;       /* Диапазон RGE (рабочей частоты генератора), одно из RCC_PLLx_RGE*, где x = 1..3 */
+    uint32_t rge;       /* Диапазон RGE (рабочей частоты генератора) */
 
     uint32_t divn;      /* Множитель DIVN, диапазон допустимых значений: 8-420 */
 
@@ -167,15 +167,15 @@ typedef struct {
 
 /* Конфигурационная структура RCC */
 typedef struct {
-    uint32_t hse_en;            /* Состояние HSE, одно из RCC_HSE* */
+    uint32_t hse_state;         /* Состояние HSE */
 
-    uint32_t hse_css_en;        /* Состояние HSE CSS, одно из RCC_HSE_CSS* */
+    uint32_t hse_css_state;     /* Состояние HSE CSS */
 
-    uint32_t lse_en;            /* Состояние LSE, одно из RCC_LSE* */
+    uint32_t lse_state;         /* Состояние LSE */
 
-    uint32_t lse_css_en;        /* Состояние LSE CSS, одно из RCC_LSE_CSS* */
+    uint32_t lse_css_state;     /* Состояние LSE CSS */
 
-    uint32_t pll_clk_src;       /* Источник тактирования PLL, одно из RCC_PLL_CLK_SRC* */
+    uint32_t pll_clk_src;       /* Источник тактирования PLL */
 
     uint32_t pll_divm1;         /* Значение делителя PLL DIVM1, диапазон: 0–63 */
 
@@ -189,32 +189,26 @@ typedef struct {
 
     rcc_pll_config_t pll3;      /* Конфигурационная структура PLL3 */
 
-    uint32_t cpu_div;           /* Значение делителя частоты для ядра CPU, одно из RCC_CPU_DIV* */
+    uint32_t cpu_div;           /* Значение делителя частоты для ядра CPU */
 
-    uint32_t ahb_div;           /* Значение делителя частоты для шины AHB, одно из RCC_AHB_DIV* */
+    uint32_t ahb_div;           /* Значение делителя частоты для шины AHB */
 
-    uint32_t apb1_div;          /* Значение делителя частоты для шины APB1, одно из RCC_APB1_DIV* */
+    uint32_t apb1_div;          /* Значение делителя частоты для шины APB1 */
 
-    uint32_t apb2_div;          /* Значение делителя частоты для шины APB2, одно из RCC_APB2_DIV* */
+    uint32_t apb2_div;          /* Значение делителя частоты для шины APB2 */
 
-    uint32_t apb4_div;          /* Значение делителя частоты для шины APB4, одно из RCC_APB4_DIV* */
+    uint32_t apb4_div;          /* Значение делителя частоты для шины APB4 */
 
-    uint32_t apb5_div;          /* Значение делителя частоты для шины APB5, одно из RCC_APB5_DIV* */
+    uint32_t apb5_div;          /* Значение делителя частоты для шины APB5 */
 
-    uint32_t sys_clk_src;       /* Системный источник тактирования, одно из RCC_SYS_CLK_SRC* */
+    uint32_t sys_clk_src;       /* Системный источник тактирования */
 
-    uint32_t xspi1_clk_src;     /* Источник тактирования XSPI1, одно из RCC_XSPI1_CLK_SRC* */
+    uint32_t xspi1_clk_src;     /* Источник тактирования XSPI1 */
 } rcc_config_t;
 
 /* Function prototypes ----------------------------------------------------- */
 
 hal_status_t hal_rcc_init(const rcc_config_t * config);
-
-/* Callback function prototypes -------------------------------------------- */
-
-void hal_rcc_hserdy_timeout_callback(void);
-
-void hal_rcc_lserdy_timeout_callback(void);
 
 /* ------------------------------------------------------------------------- */
 

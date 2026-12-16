@@ -13,12 +13,12 @@
 /*
  * Инициализация SysTick
  *
- * Параметры: clk_freq - частота тактирования, Гц
+ * Параметры: clk_freq_hz - частота тактирования, Гц
  */
-void systick_init(uint32_t clk_freq)
+void systick_init(uint32_t clk_freq_hz)
 {
     systick_config_t systick_config = {
-        .clk_freq = clk_freq,
+        .clk_freq_hz = clk_freq_hz,
         .clk_src = SYSTICK_CLK_SRC_CPU
     };
 

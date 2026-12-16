@@ -67,21 +67,20 @@ hal_status_t hal_rcc_init(const rcc_config_t * config)
     RCC->CR &= ~(RCC_CR_HSEON_Msk | RCC_CR_HSECSSON_Msk);
 
     /* Включение HSE, HSE CSS */
-    if (config->hse_en == RCC_HSE_ENABLE) {
-        RCC->CR |= config->hse_en;
+    if (config->hse_state == RCC_HSE_ENABLE) {
+        RCC->CR |= config->hse_state;
 
         /* Ожидание готовности */
         tick_start = hal_systick_get_ticks();
         while ((RCC->CR & RCC_CR_HSERDY_Msk) == 0U) {
             tick_current = hal_systick_get_ticks();
             if ((tick_current - tick_start) >= RCC_HSE_RDY_TIMEOUT_MS) {
-                hal_rcc_hserdy_timeout_callback();
                 return HAL_TIMEOUT;
             }
         }
 
         /* Установка состояния CSS */
-        RCC->CR |= config->hse_css_en;
+        RCC->CR |= config->hse_css_state;
     }
 
     /* LSE ----------------------------------------------------------------- */
@@ -90,21 +89,20 @@ hal_status_t hal_rcc_init(const rcc_config_t * config)
     RCC->BDCR &= ~(RCC_BDCR_LSEON_Msk | RCC_BDCR_LSECSSON_Msk);
 
     /* Включение LSE, LSE CSS */
-    if (config->lse_en == RCC_LSE_ENABLE) {
-        RCC->BDCR |= config->lse_en;
+    if (config->lse_state == RCC_LSE_ENABLE) {
+        RCC->BDCR |= config->lse_state;
 
         /* Ожидание готовности */
         tick_start = hal_systick_get_ticks();
         while ((RCC->BDCR & RCC_BDCR_LSERDY_Msk) == 0U) {
             tick_current = hal_systick_get_ticks();
             if ((tick_current - tick_start) >= RCC_LSE_RDY_TIMEOUT_MS) {
-                hal_rcc_lserdy_timeout_callback();
                 return HAL_TIMEOUT;
             }
         }
 
         /* Установка состояния CSS */
-        RCC->BDCR |= config->lse_css_en;
+        RCC->BDCR |= config->lse_css_state;
     }
 
     /* PLL ----------------------------------------------------------------- */
@@ -114,8 +112,8 @@ hal_status_t hal_rcc_init(const rcc_config_t * config)
 
     /* Проверка соответствия источника тактирования PLL и состояния HSE */
     if (config->pll_clk_src == RCC_PLL_CLK_SRC_HSE) {
-        assert(config->hse_en == RCC_HSE_ENABLE);
-        if (config->hse_en != RCC_HSE_ENABLE) {
+        assert(config->hse_state == RCC_HSE_ENABLE);
+        if (config->hse_state != RCC_HSE_ENABLE) {
             return HAL_ERROR;
         }
     }
@@ -197,8 +195,8 @@ hal_status_t hal_rcc_init(const rcc_config_t * config)
     hal_systick_delay(1U);
 
     /* Включение PLL1 */
-    if (config->pll1.en == RCC_PLL1_ENABLE) {
-        RCC->CR |= config->pll1.en;
+    if (config->pll1.state == RCC_PLL1_ENABLE) {
+        RCC->CR |= config->pll1.state;
 
         /* Ожидание готовности */
         tick_start = hal_systick_get_ticks();
@@ -297,8 +295,8 @@ hal_status_t hal_rcc_init(const rcc_config_t * config)
     hal_systick_delay(1U);
 
     /* Включение PLL2 */
-    if (config->pll2.en == RCC_PLL2_ENABLE) {
-        RCC->CR |= config->pll2.en;
+    if (config->pll2.state == RCC_PLL2_ENABLE) {
+        RCC->CR |= config->pll2.state;
 
         /* Ожидание готовности */
         tick_start = hal_systick_get_ticks();
@@ -385,8 +383,8 @@ hal_status_t hal_rcc_init(const rcc_config_t * config)
     hal_systick_delay(1U);
 
     /* Включение PLL3 */
-    if (config->pll3.en == RCC_PLL3_ENABLE) {
-        RCC->CR |= config->pll3.en;
+    if (config->pll3.state == RCC_PLL3_ENABLE) {
+        RCC->CR |= config->pll3.state;
 
         /* Ожидание готовности */
         tick_start = hal_systick_get_ticks();
@@ -418,13 +416,13 @@ hal_status_t hal_rcc_init(const rcc_config_t * config)
     if (config->sys_clk_src == RCC_SYS_CLK_SRC_HSI) {
         /* HSI включен по умолчанию */
     } else if (config->sys_clk_src == RCC_SYS_CLK_SRC_HSE) {
-        assert(config->hse_en == RCC_HSE_ENABLE);
-        if (config->hse_en != RCC_HSE_ENABLE) {
+        assert(config->hse_state == RCC_HSE_ENABLE);
+        if (config->hse_state != RCC_HSE_ENABLE) {
             return HAL_ERROR;
         }
     } else if (config->sys_clk_src == RCC_SYS_CLK_SRC_PLL1P) {
-        assert(config->pll1.en == RCC_PLL1_ENABLE);
-        if (config->pll1.en != RCC_PLL1_ENABLE) {
+        assert(config->pll1.state == RCC_PLL1_ENABLE);
+        if (config->pll1.state != RCC_PLL1_ENABLE) {
             return HAL_ERROR;
         }
     } else {
@@ -449,12 +447,4 @@ hal_status_t hal_rcc_init(const rcc_config_t * config)
 
     return HAL_OK;
 }
-/* ------------------------------------------------------------------------- */
-
-__attribute__((weak))
-void hal_rcc_hserdy_timeout_callback(void) { }
-/* ------------------------------------------------------------------------- */
-
-__attribute__((weak))
-void hal_rcc_lserdy_timeout_callback(void) { }
 /* ------------------------------------------------------------------------- */

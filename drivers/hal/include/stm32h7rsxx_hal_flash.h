@@ -48,17 +48,17 @@ typedef FLASH_TypeDef flash_t;
 
 /* Конфигурационная структура FLASH */
 typedef struct {
-    uint32_t latency;   /* Количество тактов ожидания, одно из FLASH_LATENCY* */
+    uint32_t latency;   /* Количество тактов ожидания */
 } flash_config_t;
 
 
 /* Конфигурационная структура опций FLASH */
 typedef struct {
-    uint32_t itcm_axi_share;    /* Распределение SRAM1 между ITCM или AXI SRAM, одно из FLASH_ITCM_AXI_SHARE* */
+    uint32_t itcm_axi_share;    /* Распределение SRAM1 между ITCM или AXI SRAM */
 
-    uint32_t dtcm_axi_share;    /* Распределение SRAM3 между DTCM или AXI SRAM, одно из FLASH_DTCM_AXI_SHARE* */
+    uint32_t dtcm_axi_share;    /* Распределение SRAM3 между DTCM или AXI SRAM */
 
-    uint32_t ecc_on_sram;       /* Распределение SRAM4 между ECC или AXI SRAM, одно из FLASH_ECC_ON_SRAM* */
+    uint32_t ecc_on_sram;       /* Распределение SRAM4 между ECC или AXI SRAM */
 } flash_opt_config_t;
 
 /* Function prototypes ----------------------------------------------------- */

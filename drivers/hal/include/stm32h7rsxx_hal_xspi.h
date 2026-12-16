@@ -31,8 +31,8 @@ extern "C" {
 /* Constants --------------------------------------------------------------- */
 
 /* Режим работы XSPI */
-#define XSPI_MODE0                          (0x00000000UL)
-#define XSPI_MODE3                          (0x00000001UL)
+#define XSPI_MODE_0                         (0x00000000UL)
+#define XSPI_MODE_3                         (0x00000001UL)
 
 /* Тип внешней памяти, подключенной к XSPI */
 #define XSPI_MEMORY_TYPE_MICRON             (0x00000000UL)
@@ -158,13 +158,13 @@ typedef XSPI_TypeDef xspi_t;
 
 /* Конфигурационная структура XSPI */
 typedef struct {
-    uint32_t mode;              /* Режим работы, одно из XSPI_MODE* */
+    uint32_t mode;              /* Режим работы */
 
     uint32_t prescaler;         /* Делитель часов, диапазон значений: 1-256 */
 
-    uint32_t memory_type;       /* Тип внешней памяти, одно из XSPI_MEMORY_TYPE* */
+    uint32_t memory_type;       /* Тип внешней памяти */
 
-    uint32_t memory_size;       /* Размер внешней памяти, одно из XSPI_MEMORY_SIZE* */
+    uint32_t memory_size;       /* Размер внешней памяти */
 
     uint32_t cs_high_time;      /* Длительность сигнала выбора, диапазон значение: 1-64 */
 
@@ -174,45 +174,45 @@ typedef struct {
 
 /* Структура параметров команды XSPI */
 typedef struct {
-    uint32_t func_mode;             /* Функциональный режим, одно из XSPI_FUNC_MODE* */
+    uint32_t func_mode;             /* Функциональный режим */
 
-    uint32_t instr_mode;            /* Режим фазы инструкции, одно из XSPI_INSTR_MODE* */
+    uint32_t instr_mode;            /* Режим фазы инструкции */
 
-    uint32_t instr_size;            /* Размер инструкции, одно из XSPI_INSTR_SIZE* */
+    uint32_t instr_size;            /* Размер инструкции */
 
-    uint32_t instr_dtr_en;          /* Состояние DTR фазы инструкции, одно из XSPI_INSTR_DTR* */
+    uint32_t instr_dtr_state;       /* Состояние DTR фазы инструкции */
 
     uint32_t instr;                 /* Код инструкции */
 
-    uint32_t addr_mode;             /* Режим фазы адреса, одно из XSPI_ADDR_MODE* */
+    uint32_t addr_mode;             /* Режим фазы адреса */
 
-    uint32_t addr_size;             /* Размер адреса, одно из XSPI_ADDR_SIZE* */
+    uint32_t addr_size;             /* Размер адреса */
 
-    uint32_t addr_dtr_en;           /* Состояние DTR фазы адреса, одно из XSPI_ADDR_DTR* */
+    uint32_t addr_dtr_state;        /* Состояние DTR фазы адреса */
 
     uint32_t addr;                  /* Адресное значение */
 
-    uint32_t alt_byte_mode;         /* Режим фазы альтернативных данных, одно из XSPI_ALT_BYTE_MODE* */
+    uint32_t alt_byte_mode;         /* Режим фазы альтернативных данных */
 
-    uint32_t alt_byte_size;         /* Размер альтернативных данных, одно из XSPI_ALT_BYTE_SIZE* */
+    uint32_t alt_byte_size;         /* Размер альтернативных данных */
 
-    uint32_t alt_byte_dtr_en;       /* Состояние DTR фазы альтернативных данных, одно из XSPI_ALT_BYTE_DTR* */
+    uint32_t alt_byte_dtr_state;    /* Состояние DTR фазы альтернативных данных */
 
     uint32_t alt_byte;              /* Альтернативные данные */
 
-    uint32_t data_mode;             /* Режим фазы данных, одно из XSPI_DATA_MODE* */
+    uint32_t data_mode;             /* Режим фазы данных */
 
     uint32_t data_size;             /* Размер данных, байт */
 
-    uint32_t data_dtr_en;           /* Состояние DTR фазы данных, одно из XSPI_DATA_DTR* */
+    uint32_t data_dtr_state;        /* Состояние DTR фазы данных */
 
     void * data;                    /* Указатель на буфер данных */
 
-    uint32_t dqs_en;                /* Состояние DQS, одно из XSPI_DQS* */
+    uint32_t dqs_state;             /* Состояние DQS */
 
     uint32_t dummy_cycles;          /* Количество фиктивных тактов, диапазон значений: 0-31 */
 
-    uint32_t dhqc_en;               /* Состояние задержки на четверть такта/периода, одно из XSPI_DHQC* */
+    uint32_t dhqc_state;            /* Состояние задержки на четверть такта/периода */
 } xspi_command_t;
 
 

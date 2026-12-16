@@ -32,38 +32,38 @@ static void gpio_qspi_init(void)
         .mode = GPIO_MODE_AF,
         .otype = GPIO_OTYPE_PUSH_PULL,
         .ospeed = GPIO_OSPEED_VERY_HIGH,
-        .pupd = GPIO_PUPD_NO,
+        .pupd = GPIO_PUPD_NO_PULL,
         .af = 9U
     };
 
     gpio_handle_t gpio_qspi_ncs = {
         .instance = GPIOO,
-        .pin = GPIO_PIN0
+        .pin = GPIO_PIN_0
     };
 
     gpio_handle_t gpio_qspi_clk = {
         .instance = GPIOO,
-        .pin = GPIO_PIN4
+        .pin = GPIO_PIN_4
     };
 
     gpio_handle_t gpio_qspi_io0 = {
         .instance = GPIOP,
-        .pin = GPIO_PIN0
+        .pin = GPIO_PIN_0
     };
 
     gpio_handle_t gpio_qspi_io1 = {
         .instance = GPIOP,
-        .pin = GPIO_PIN1
+        .pin = GPIO_PIN_1
     };
 
     gpio_handle_t gpio_qspi_io2 = {
         .instance = GPIOP,
-        .pin = GPIO_PIN2
+        .pin = GPIO_PIN_2
     };
 
     gpio_handle_t gpio_qspi_io3 = {
         .instance = GPIOP,
-        .pin = GPIO_PIN3
+        .pin = GPIO_PIN_3
     };
 
     if (hal_gpio_init(&gpio_qspi_ncs, &gpio_config) != HAL_OK) {
