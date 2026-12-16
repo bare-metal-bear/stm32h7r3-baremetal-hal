@@ -25,6 +25,10 @@
 
 static void system_init(void);
 
+static void mpu_init(void);
+
+static void cahce_init(void);
+
 static void app_main(void);
 
 static void jump_app(void);
@@ -69,6 +73,8 @@ static void system_init(void)
 {
     __enable_irq();
 
+    mpu_init();
+    cahce_init();
     systick_init(HSI_CLK_HZ);
     pwr_init();
     flash_init();
@@ -80,10 +86,66 @@ static void system_init(void)
 }
 /* ------------------------------------------------------------------------- */
 
+static void mpu_init(void)
+{
+    mpu_region_config_t region_config = {0U};
+
+    /* Выключение MPU */
+    hal_mpu_disable();
+
+    /* AXISRAM */
+    region_config.enable = MPU_REGION_ENABLE;
+    region_config.number = MPU_REGION_NUMBER_0;
+    region_config.base_address = 0x24010000UL;
+    region_config.size = MPU_REGION_SIZE_512KB;
+    region_config.subregion_disable = 0x00U;
+    region_config.type_extension_level = MPU_TEX_LEVEL_1;
+    region_config.access_permission = MPU_REGION_FULL_ACCESS;
+    region_config.execute_enable = MPU_REGION_EXECUTE_ENABLE;
+    region_config.is_shareable = MPU_REGION_NOT_SHAREABLE;
+    region_config.is_cacheable = MPU_REGION_CACHEABLE;
+    region_config.is_bufferable = MPU_REGION_BUFFERABLE;
+
+    hal_mpu_region_init(&region_config);
+
+    /* XSPI1 */
+    region_config.enable = MPU_REGION_ENABLE;
+    region_config.number = MPU_REGION_NUMBER_1;
+    region_config.base_address = 0x90000000UL;
+    region_config.size = MPU_REGION_SIZE_8MB;
+    region_config.subregion_disable = 0x00U;
+    region_config.type_extension_level = MPU_TEX_LEVEL_0;
+    region_config.access_permission = MPU_REGION_FULL_ACCESS;
+    region_config.execute_enable = MPU_REGION_EXECUTE_ENABLE;
+    region_config.is_shareable = MPU_REGION_NOT_SHAREABLE;
+    region_config.is_cacheable = MPU_REGION_CACHEABLE;
+    region_config.is_bufferable = MPU_REGION_NOT_BUFFERABLE;
+
+    hal_mpu_region_init(&region_config);
+
+    /* Включение MPU */
+    hal_mpu_enable(MPU_PRIVILEGED_DEFAULT);
+}
+/* ------------------------------------------------------------------------- */
+
+static void cahce_init(void)
+{
+    SCB_InvalidateICache();
+    SCB_InvalidateDCache();
+
+    SCB_EnableICache();
+    SCB_EnableDCache();
+}
+/* ------------------------------------------------------------------------- */
+
 static void jump_app(void)
 {
     /* Запрет прерываний (приложение должно будет после перехода включить прерывания) */
     __disable_irq();
+
+    /* Очистка и инвалидация кэша */
+    SCB_CleanInvalidateDCache();
+    SCB_InvalidateICache();
 
     /* Синхронизация */
     __DSB();

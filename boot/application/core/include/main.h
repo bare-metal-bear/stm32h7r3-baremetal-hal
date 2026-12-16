@@ -13,6 +13,7 @@ extern "C" {
 /* Includes ---------------------------------------------------------------- */
 
 #include "stm32h7rsxx_hal_def.h"
+#include "stm32h7rsxx_hal_mpu.h"
 
 /* Function prototypes ----------------------------------------------------- */
 
